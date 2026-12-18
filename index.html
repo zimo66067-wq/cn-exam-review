@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>计算机网络期末复习站（第 1~6 章）</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" onclick="App.goView('dashboard')" role="button" tabindex="0">
+      <img src="./assets/favicon.svg" alt="logo" class="brand-icon" />
+      <div>
+        <h1>计算机网络期末复习站</h1>
+        <p>第 1~6 章全站 · 来源可溯 · 原理动画与计算分步实训</p>
+      </div>
+    </div>
+
+    <div class="top-tools">
+      <div class="search-wrap">
+        <input id="globalSearch" type="search" placeholder="全站搜索知识点 / 公式 / 题号 (如 3-33, CRC, 5-21)..." autocomplete="off" />
+      </div>
+      <div class="stat-pills">
+        <span class="pill" id="topProgress">全站进度 0%</span>
+        <span class="pill" id="topStreak">连续打卡 0 天</span>
+        <span class="pill pill-warn" id="topMistakes" onclick="App.goView('mistakes')" role="button" tabindex="0">错题本 0</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="primary-nav" aria-label="全站主导航">
+    <button class="nav-btn active" data-nav="dashboard" onclick="App.goView('dashboard')">首页总览</button>
+    <button class="nav-btn" data-nav="ch-1" onclick="App.openChapter(1)">第1章 概述</button>
+    <button class="nav-btn" data-nav="ch-2" onclick="App.openChapter(2)">第2章 物理层</button>
+    <button class="nav-btn" data-nav="ch-3" onclick="App.openChapter(3)">第3章 链路层</button>
+    <button class="nav-btn" data-nav="ch-4" onclick="App.openChapter(4)">第4章 网络层</button>
+    <button class="nav-btn" data-nav="ch-5" onclick="App.openChapter(5)">第5章 传输层</button>
+    <button class="nav-btn" data-nav="ch-6" onclick="App.openChapter(6)">第6章 应用层</button>
+    <button class="nav-btn" data-nav="mock" onclick="App.goView('mock')">全站模拟考</button>
+    <button class="nav-btn" data-nav="mistakes" onclick="App.goView('mistakes')">错题本</button>
+  </nav>
+
+  <main class="container">
+    <!-- 全局搜索结果区 -->
+    <section id="searchResultsBox" class="card search-results" hidden></section>
+
+    <!-- 视图 1：首页总览 -->
+    <section id="view-dashboard" class="view active">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>全站复习进度与打卡</h2>
+            <button class="btn btn-primary" onclick="App.checkInToday()">今日学习打卡</button>
+          </div>
+          <div class="progress-track"><div id="dashProgressFill" class="progress-fill" style="width:0%"></div></div>
+          <p id="dashProgressText" class="muted-text"></p>
+          <div class="exam-date-row">
+            <label for="examDateInput">考试日期：</label>
+            <input id="examDateInput" type="date" onchange="App.saveExamDate(this.value)" />
+            <span id="examCountdown" class="countdown-tag">未设置</span>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-ghost" onclick="App.exportProgress()">导出进度 JSON</button>
+            <label class="btn btn-ghost file-btn">
+              导入进度 JSON
+              <input id="importFile" type="file" accept="application/json" onchange="App.importProgress(event)" hidden />
+            </label>
+            <button class="btn btn-danger-soft" onclick="App.resetAllProgress()">清空本地进度</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>今日建议复习任务</h2>
+            <span class="badge b-prin" id="todayDateTag"></span>
+          </div>
+          <ul id="todayTaskList" class="task-list"></ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>章节入口（第 1~6 章已全部上线）</h2>
+          <span class="muted-text">统一单位口径：存储 2²⁰ · 速率 10⁶ · 结果保留两位小数</span>
+        </div>
+        <div id="chapterCardsGrid" class="chapter-grid"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>来源标注与真实性规范</h2>
+            <span class="badge b-src">严格溯源</span>
+          </div>
+          <ul id="sourceLegendList" class="missing-list"></ul>
+        </div>
+
+        <div class="card warn-card">
+          <div class="card-head">
+            <h2>仍缺材料与「待补」清单</h2>
+            <span class="badge b-pending">待补提醒</span>
+          </div>
+          <ul id="missingList" class="missing-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 视图 2：单章学习工作区 -->
+    <section id="view-chapter" class="view">
+      <div class="chapter-banner card">
+        <div>
+          <span class="badge b-focus" id="chBannerTag">第 1 章</span>
+          <h2 id="chBannerTitle"></h2>
+          <p id="chBannerDesc" class="muted-text"></p>
+        </div>
+        <div class="ch-mini-stat">
+          <div id="chProgressNum" class="big-num">0%</div>
+          <div class="muted-text">本章掌握度</div>
+        </div>
+      </div>
+
+      <div class="sub-tabs" role="tablist">
+        <button class="sub-tab active" data-tab="map" onclick="App.switchChTab('map')">1. 章节地图</button>
+        <button class="sub-tab" data-tab="cards" onclick="App.switchChTab('cards')">2. 重点卡片</button>
+        <button class="sub-tab" data-tab="demo" onclick="App.switchChTab('demo')">3. 原理交互演示</button>
+        <button class="sub-tab" data-tab="calc" onclick="App.switchChTab('calc')">4. 计算分步练</button>
+        <button class="sub-tab" data-tab="hw" onclick="App.switchChTab('hw')">5. 作业/实例补过程</button>
+        <button class="sub-tab" data-tab="quiz" onclick="App.switchChTab('quiz')">6. 本章小测</button>
+      </div>
+
+      <!-- 子标签 1：章节地图 -->
+      <div id="ch-tab-map" class="ch-panel active">
+        <div class="card filter-bar">
+          <span>来源筛选：</span>
+          <button class="chip active" data-src="ALL" onclick="App.setSourceFilter('ALL')">全部（并集）</button>
+          <button class="chip" data-src="dadca60f" onclick="App.setSourceFilter('dadca60f')">upload-dadca60f.docx</button>
+          <button class="chip" data-src="b69388ec" onclick="App.setSourceFilter('b69388ec')">upload-b69388ec.docx</button>
+          <button class="chip" data-src="student" onclick="App.setSourceFilter('student')">同学资料</button>
+          <button class="chip" data-src="supplement" onclick="App.setSourceFilter('supplement')">本次补传材料</button>
+        </div>
+        <div id="chMapGrid" class="map-grid"></div>
+      </div>
+
+      <!-- 子标签 2：重点卡片 -->
+      <div id="ch-tab-cards" class="ch-panel">
+        <div class="card">
+          <div class="card-head">
+            <span id="cardProgressInfo" class="strong-text"></span>
+            <div class="btn-row-inline">
+              <button class="btn btn-ghost" onclick="App.moveCard(-1)">上一张</button>
+              <button class="btn btn-ghost" onclick="App.moveCard(1)">下一张</button>
+            </div>
+          </div>
+
+          <div id="flashcardBox" class="flashcard" onclick="App.flipCard()" role="button" tabindex="0">
+            <div id="cardBadges"></div>
+            <h3 id="cardFrontText" class="card-question"></h3>
+            <div id="cardFlipPrompt" class="flip-hint">点击卡片任意位置翻转查看依据与来源</div>
+
+            <div id="cardBackArea" class="card-back" hidden>
+              <div class="official-box">
+                <div class="box-label">材料要点（严格依附件整理）</div>
+                <div id="cardBackText" style="white-space:pre-line;"></div>
+              </div>
+              <div id="cardPastRefBox" class="past-ref-box" hidden></div>
+              <div id="cardCorrectionBox" class="correction-box" hidden></div>
+              <div id="cardHelperBox" class="helper-box" hidden></div>
+              <div id="cardSourceText" class="source-line"></div>
+            </div>
+          </div>
+
+          <div class="rate-row">
+            <button class="btn btn-ok" onclick="App.rateCard('mastered')">已背（掌握）</button>
+            <button class="btn btn-warn" onclick="App.rateCard('vague')">模糊（待巩固）</button>
+            <button class="btn btn-bad" onclick="App.rateCard('unknown')">不会（自动入错题本）</button>
+          </div>
+          <div id="cardDotNav" class="dot-nav"></div>
+        </div>
+      </div>
+
+      <!-- 子标签 3：原理交互演示 -->
+      <div id="ch-tab-demo" class="ch-panel">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <span class="badge b-prin">原理分步演示</span>
+              <strong id="demoTitle"></strong>
+            </div>
+            <div class="btn-row-inline">
+              <button class="btn btn-ghost" onclick="App.stepDemo(-1)">上一步</button>
+              <button class="btn btn-primary" onclick="App.stepDemo(1)">下一步</button>
+              <button class="btn btn-ghost" id="demoAutoBtn" onclick="App.toggleDemoAuto()">自动播放</button>
+              <button class="btn btn-ghost" onclick="App.resetDemo()">重置</button>
+            </div>
+          </div>
+
+          <div id="demoStepExplain" class="demo-explain"></div>
+          <div id="demoStage"></div>
+          <div id="demoSource" class="source-line"></div>
+        </div>
+      </div>
+
+      <!-- 子标签 4：计算分步练 -->
+      <div id="ch-tab-calc" class="ch-panel">
+        <div id="calcContainer"></div>
+      </div>
+
+      <!-- 子标签 5：作业/实例补过程 -->
+      <div id="ch-tab-hw" class="ch-panel">
+        <div id="hwContainer"></div>
+      </div>
+
+      <!-- 子标签 6：本章小测 -->
+      <div id="ch-tab-quiz" class="ch-panel">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <span class="badge b-focus">严格溯源题库</span>
+              <strong id="quizHeaderTitle">本章限时小测</strong>
+            </div>
+            <div class="btn-row-inline">
+              <span id="quizTimerDisplay" class="countdown-tag">08:00</span>
+              <button class="btn btn-ghost" onclick="App.restartChQuiz()">重新开始</button>
+            </div>
+          </div>
+          <div id="quizQuestionList"></div>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="quizSubmitBtn" onclick="App.submitChQuiz()">交卷判分</button>
+          </div>
+          <div id="quizSummaryBox" class="quiz-summary" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 视图 3：全站模拟考 -->
+    <section id="view-mock" class="view">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>全站综合模拟考（1~6 章可追溯题库）</h2>
+            <p class="muted-text">每题均标明原始附件出处，绝不编造老师重点；交卷后自动收录错题并支持回链。</p>
+          </div>
+          <span id="mockTimerDisplay" class="countdown-tag">未开考</span>
+        </div>
+
+        <div class="filter-bar" style="padding:0;margin-bottom:14px;">
+          <label for="mockScopeSelect">抽题范围：</label>
+          <select id="mockScopeSelect" class="sel-input">
+            <option value="ALL">第 1~6 章全站综合</option>
+            <option value="1">仅第 1 章（概述）</option>
+            <option value="2">仅第 2 章（物理层）</option>
+            <option value="3">仅第 3 章（数据链路层）</option>
+            <option value="4">仅第 4 章（网络层）</option>
+            <option value="5">仅第 5 章（传输层）</option>
+            <option value="6">仅第 6 章（应用层）</option>
+          </select>
+
+          <label for="mockCountSelect">题量：</label>
+          <select id="mockCountSelect" class="sel-input">
+            <option value="10">10 题（15 分钟）</option>
+            <option value="20" selected>20 题（30 分钟）</option>
+            <option value="30">全部 30 题（45 分钟）</option>
+          </select>
+
+          <button class="btn btn-primary" onclick="App.startMockExam()">生成试卷并开始计时</button>
+        </div>
+
+        <div id="mockQuestionList">
+          <p class="muted-text">选择抽题范围与题量后，点击上方“生成试卷并开始计时”开始作答。</p>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="mockSubmitBtn" onclick="App.submitMockExam()" hidden>交卷判分</button>
+        </div>
+        <div id="mockSummaryBox" class="quiz-summary" hidden></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>历史模拟考成绩记录</h2>
+        </div>
+        <div id="mockHistoryList"></div>
+      </div>
+    </section>
+
+    <!-- 视图 4：全站错题本 -->
+    <section id="view-mistakes" class="view">
+      <div class="card">
+        <div class="card-head">
+          <h2>全站错题本（覆盖第 1~6 章）</h2>
+          <div class="btn-row-inline">
+            <select id="mistakeChapterFilter" class="sel-input" onchange="App.renderMistakes()">
+              <option value="ALL">全部章节</option>
+              <option value="1">第 1 章 概述</option>
+              <option value="2">第 2 章 物理层</option>
+              <option value="3">第 3 章 数据链路层</option>
+              <option value="4">第 4 章 网络层</option>
+              <option value="5">第 5 章 传输层</option>
+              <option value="6">第 6 章 应用层</option>
+            </select>
+            <select id="mistakeTypeFilter" class="sel-input" onchange="App.renderMistakes()">
+              <option value="ALL">全部类型</option>
+              <option value="card">重点卡片</option>
+              <option value="calc">计算分步</option>
+              <option value="quiz">小测/模拟考</option>
+            </select>
+          </div>
+        </div>
+        <div id="mistakeListContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    计算机网络期末复习站（第 1~6 章） · 仅含网站代码与整理数据，无原始课件/截图 · 进度本地自动保存
+  </footer>
+
+  <!-- 按固定顺序加载全站数据与交互引擎（纯相对路径，兼容 GitHub Pages 与本地直接打开） -->
+  <script src="./data/meta.js"></script>
+  <script src="./data/ch1.js"></script>
+  <script src="./data/ch2.js"></script>
+  <script src="./data/ch3.js"></script>
+  <script src="./data/ch4.js"></script>
+  <script src="./data/ch5.js"></script>
+  <script src="./data/ch6.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
