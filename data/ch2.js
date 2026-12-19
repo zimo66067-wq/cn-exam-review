@@ -4,7 +4,7 @@ window.NET_REVIEW.chapters = window.NET_REVIEW.chapters || {};
 window.NET_REVIEW.chapters[2] = {
   id: 2,
   title: "第二章 物理层",
-  desc: "已融合第 2 章完整课件（94 页）与 Drive 补传材料（老师版提纲权威确认、谢希仁第 8 版教材 P42~70 完整正文核实）；明确区分老师版提纲权威重点与同学扩展提纲/课件补充条目。",
+  desc: "已融合第 2 章完整课件（94 页）、Drive 补传材料（老师版提纲权威确认、谢希仁第 8 版教材 P42~70 完整正文核实）及 ChatGPT 历史第 1 次测验第 5~6 题要点；已确认雨课堂无第 2 章作业，本章以课件、老师版提纲与教材为准。",
   mapItems: [
     {
       id: "m2-1",
@@ -13,7 +13,7 @@ window.NET_REVIEW.chapters[2] = {
       sourceTags: ["supplement"],
       desc: "屏蔽不同传输媒体和通信手段差异，确定与传输媒体接口的 4 个特性：机械特性、电气特性、功能特性、过程特性（教材 P42，含串/并行传输方式转换）。",
       pastRef: "",
-      source: "此前补传课件（第2章课件：______8___-_2_-____0_kfic.pptx，2.1 节）；Drive补传（计算机网络-第8版-谢希仁.pdf，P42）"
+      source: "此前补传课件（第2章课件：______8___-_2_-____0_kfic.pptx，2.1 节）；Drive补传（计算机网络-第8版-谢希仁.pdf，P42）；ChatGPT历史第1次测验（第5题要点）"
     },
     {
       id: "m2-2",
@@ -22,7 +22,7 @@ window.NET_REVIEW.chapters[2] = {
       sourceTags: ["dadca60f", "b69388ec", "student", "supplement"],
       desc: "单工通信（单向通信：广播/电视，需 1 条信道）、半双工通信（双向交替：对讲机，不能同时收发）、全双工通信（双向同时：电话/手机视频通话，传输效率最高，后两者均需 2 条信道）。",
       pastRef: "",
-      source: "Drive补传（计网复习提纲-老师版-12-16.docx = upload-dadca60f.docx，Ch2 权威重点；计算机网络-第8版-谢希仁.pdf，P44）；此前补传课件（第2章课件，2.2.2 节）；upload-b69388ec.docx & upload.docx（同学资料，Ch2）"
+      source: "Drive补传（计网复习提纲-老师版-12-16.docx = upload-dadca60f.docx，Ch2 权威重点；计算机网络-第8版-谢希仁.pdf，P44）；此前补传课件（第2章课件，2.2.2 节）；upload-b69388ec.docx & upload.docx（同学资料，Ch2）；ChatGPT历史第1次测验（第5题要点）"
     },
     {
       id: "m2-3",
@@ -40,7 +40,7 @@ window.NET_REVIEW.chapters[2] = {
       sourceTags: ["b69388ec", "student", "supplement"],
       desc: "无噪声理想低通信道最高码元速率 2W（码元/秒，防码间串扰）；有高斯热噪声信道极限信息速率 C = W log₂(1 + S/N)（bit/s）；信噪比分贝 10 log₁₀(S/N)；波特率与比特率关系。",
       pastRef: "",
-      source: "此前补传课件（第2章课件：______8___-_2_-____0_kfic.pptx，2.2.3 节）；Drive补传（计算机网络-第8版-谢希仁.pdf，P46-48）；upload-b69388ec.docx & upload.docx（同学资料，Ch2）"
+      source: "此前补传课件（第2章课件：______8___-_2_-____0_kfic.pptx，2.2.3 节）；Drive补传（计算机网络-第8版-谢希仁.pdf，P46-48）；upload-b69388ec.docx & upload.docx（同学资料，Ch2）；ChatGPT历史第1次测验（第6题要点）"
     },
     {
       id: "m2-5",
@@ -80,7 +80,7 @@ window.NET_REVIEW.chapters[2] = {
       pastRef: "",
       correction: "",
       helper: "物理层本身不是具体的传输媒体，传输媒体位于物理层之下（常被称为第 0 层）。",
-      source: "此前补传课件（第2章课件，2.1 节）；Drive补传（计算机网络-第8版-谢希仁.pdf，P42）"
+      source: "此前补传课件（第2章课件，2.1 节）；Drive补传（计算机网络-第8版-谢希仁.pdf，P42）；ChatGPT历史第1次测验（第5题要点：物理层接口/信号信道）"
     },
     {
       id: "ch2-c2",
@@ -90,7 +90,7 @@ window.NET_REVIEW.chapters[2] = {
       pastRef: "",
       correction: "",
       helper: "",
-      source: "Drive补传（计网复习提纲-老师版-12-16.docx，Ch2 权威重点；计算机网络-第8版-谢希仁.pdf，P44）；此前补传课件（第2章课件，2.2.2 节）"
+      source: "Drive补传（计网复习提纲-老师版-12-16.docx，Ch2 权威重点；计算机网络-第8版-谢希仁.pdf，P44）；此前补传课件（第2章课件，2.2.2 节）；ChatGPT历史第1次测验（第5题要点：物理层接口/信号信道）"
     },
     {
       id: "ch2-c3",
@@ -110,7 +110,7 @@ window.NET_REVIEW.chapters[2] = {
       pastRef: "",
       correction: "",
       helper: "易错：信号在介质上的“传播速度”不影响信道的数据传输速率（2014 联考真题考点）。",
-      source: "此前补传课件（第2章课件，2.2.3 节）；Drive补传（计算机网络-第8版-谢希仁.pdf，P46-48）；upload-b69388ec.docx & upload.docx（同学资料，Ch2）"
+      source: "此前补传课件（第2章课件，2.2.3 节）；Drive补传（计算机网络-第8版-谢希仁.pdf，P46-48）；upload-b69388ec.docx & upload.docx（同学资料，Ch2）；ChatGPT历史第1次测验（第6题要点：奈奎斯特/香农）"
     },
     {
       id: "ch2-c5",
@@ -231,7 +231,7 @@ window.NET_REVIEW.chapters[2] = {
 
   calcExercise: {
     title: "第二章核心公式分步实训：奈氏准则、香农公式、QAM 与 CDMA 内积",
-    prompt: "依据第 2 章课件 2.2.2、2.2.3、2.4.3 节与第 8 版教材 P46-47、P60-61 公式构建的 6 步实训（注：雨课堂练习题清单不含第 2 章大题，本组练习供巩固物理层核心计算）。",
+    prompt: "依据第 2 章课件 2.2.2、2.2.3、2.4.3 节与第 8 版教材 P46-47、P60-61 公式构建的 6 步实训（已确认雨课堂无第 2 章作业，本组练习供巩固物理层核心计算）。",
     source: "此前补传课件（第2章课件，2.2.2/2.2.3/2.4.3 节）；Drive补传（计算机网络-第8版-谢希仁.pdf，P46-47 & P60-61）",
     steps: [
       {
@@ -302,7 +302,7 @@ window.NET_REVIEW.chapters[2] = {
       id: "ch2-hw-1",
       title: "第 2 章课件真题 1：差分曼彻斯特编码波形识别（2021 全国联考第 34 题）",
       question: "图 2.1 为一段差分曼彻斯特编码信号波形（8 位周期），选项：A. 10111001  B. 11010001  C. 00101110  D. 10110110。",
-      textbookAnswerStatus: "课件已标答案：A（注：雨课堂清单无第 2 章大题，教材 P70 习题 2-01~2-19 之附录 A 答案原文：待补）。",
+      textbookAnswerStatus: "课件已标答案：A（已确认雨课堂无第 2 章作业；教材 P70 习题 2-01~2-19 之附录 A 答案原文：待补）。",
       originalMaterialAnswer: "______8___-_2_-____0_kfic.pptx 第 2 章课件（2.2.2 节）标明答案：A（10111001）。",
       derivedSteps: [
         "【步骤 1：牢记差分曼彻斯特判据（教材 P45）】每位周期中心必有跳变；判定 0/1 只看“位开始边界”：边界有跳变 → 0，边界无跳变 → 1。",
@@ -317,7 +317,7 @@ window.NET_REVIEW.chapters[2] = {
       id: "ch2-hw-2",
       title: "第 2 章课件真题 2：编码方案判别（2015 全国联考第 34 题）与 10Base-T 波形",
       question: "（1）使用两种编码方案对比特流 01100111 编码（图 2.3），编码 1 与编码 2 分别是？（选项 A. NRZ 和曼彻斯特编码  B. NRZ 和差分曼彻斯特编码  C. NRZI 和曼彻斯特编码  D. NRZI 和差分曼彻斯特编码）；（2）10Base-T 网卡收到的图 2.4 波形对应比特串？（选项 A. 0011 0110  B. 1010 1101  C. 0101 0010  D. 1100 0101）。",
-      textbookAnswerStatus: "课件已标答案：(1) 选 A；(2) 选 A（教材第 2 章附录 A 答案原文：待补）。",
+      textbookAnswerStatus: "课件已标答案：(1) 选 A；(2) 选 A（已确认雨课堂无第 2 章作业；教材第 2 章附录 A 答案原文：待补）。",
       originalMaterialAnswer: "______8___-_2_-____0_kfic.pptx 第 2 章课件标明：(1) A（NRZ 和曼彻斯特编码）；(2) A（0011 0110，以太网使用的是曼彻斯特编码）。",
       derivedSteps: [
         "【第(1)题推导】编码 1：0 恒低、1 恒高，连续 1 无跳变，符合不归零制 NRZ。",
@@ -332,7 +332,7 @@ window.NET_REVIEW.chapters[2] = {
       id: "ch2-hw-3",
       title: "第 2 章课件真题 3：影响信道数据传输速率的因素（2014 全国联考第 35 题）",
       question: "下列因素中，不会影响信道数据传输速率的是？A. 信噪比  B. 频率带宽  C. 调制速率  D. 信号传播速度。",
-      textbookAnswerStatus: "课件已标答案：D（教材第 2 章附录 A 答案原文：待补）。",
+      textbookAnswerStatus: "课件已标答案：D（已确认雨课堂无第 2 章作业；教材第 2 章附录 A 答案原文：待补）。",
       originalMaterialAnswer: "______8___-_2_-____0_kfic.pptx 第 2 章课件标明答案：D（信号传播速度）。",
       derivedSteps: [
         "【判据 1：香农公式】C = W log₂(1 + S/N) 表明频率带宽 W（B项）与信噪比 S/N（A项）直接决定极限传输速率。",
@@ -390,6 +390,34 @@ window.NET_REVIEW.chapters[2] = {
       explanation: "ADSL 改造现有模拟电话铜线，0~4 kHz 留给电话，高端频谱用 DMT 频分复用传数据，且下行速率远高于上行。",
       source: "此前补传课件（第2章课件，2.6.1 节）；Drive补传（计算机网络-第8版-谢希仁.pdf，P63-64）",
       jump: { chapter: 2, tab: "cards", cardIndex: 6 }
+    },
+    {
+      id: "ch2-q6",
+      question: "6. 【第 1 次测验要点自拟 · 第 5 题】关于物理层接口特性与信号/信道的基本概念，下列说法错误的是？",
+      options: [
+        "物理层接口的机械特性指明接线器的形状、尺寸与引脚排列，电气特性指明电压范围",
+        "模拟信号代表消息的参数取值是连续的，数字信号代表消息的参数取值是离散的",
+        "单向通信（单工）只需要一条信道，双向交替（半双工）和双向同时（全双工）都需要两条信道",
+        "半双工通信允许通信双方在同一时刻同时发送和接收信息"
+      ],
+      answer: 3,
+      explanation: "允许双方同时发送和接收信息的是全双工（双向同时通信）；半双工双方不能同时发送也不能同时接收。",
+      source: "ChatGPT历史第1次测验（仅要点，原题干/选项不可查看，本题为按要点自拟的复习题）",
+      jump: { chapter: 2, tab: "cards", cardIndex: 1 }
+    },
+    {
+      id: "ch2-q7",
+      question: "7. 【第 1 次测验要点自拟 · 第 6 题】关于奈氏准则与香农公式的意义和计算，下列说法正确的是？",
+      options: [
+        "在带宽为 W 的无噪声低通信道中，最高码元传输速率为 2W，超过该上限会产生严重码间串扰",
+        "在有随机热噪声的信道中，只要采用足够复杂的多进制编码，就能突破香农公式的极限速率 C",
+        "使用香农公式 C = W log₂(1 + S/N) 计算时，若题目给出 30 dB，应直接把 S/N = 30 代入",
+        "香农公式表明，信道的极限信息传输速率只与带宽 W 有关，与信噪比无关"
+      ],
+      answer: 0,
+      explanation: "奈氏准则给出无噪声低通信道最高码元速率 2W（防码间串扰）；香农公式给出有噪信道绝对极限，不可突破，且 30 dB 须先换算为 S/N = 10³ = 1000。",
+      source: "ChatGPT历史第1次测验（仅要点，原题干/选项不可查看，本题为按要点自拟的复习题）",
+      jump: { chapter: 2, tab: "cards", cardIndex: 3 }
     }
   ]
 };

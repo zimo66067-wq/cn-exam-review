@@ -4,7 +4,7 @@ window.NET_REVIEW.chapters = window.NET_REVIEW.chapters || {};
 window.NET_REVIEW.chapters[4] = {
   id: 4,
   title: "第四章 网络层",
-  desc: "已融合本次补传第 4 章 PDF 课件（275 页）与 Drive 补传材料（老师版提纲权威确认、雨课堂第 4 章 5 道大题、谢希仁第 8 版教材 P115~128）。以课件为准修正同学笔记中 RIP 直连距离与 OSPF 封装/刷新两处冲突，补齐例 4-1 8 字节对齐分片、4-20、4-22、SDN、ICMP、IPv6、VPN 与 NAT/NAPT。",
+  desc: "已融合本次补传第 4 章 PDF 课件（275 页）、Drive 补传材料（老师版提纲权威确认、雨课堂第 4 章 5 道大题、谢希仁第 8 版教材 P115~128）及 ChatGPT 历史第 1 次测验第 13~18 题要点。以课件为准修正同学笔记中 RIP 直连距离与 OSPF 封装/刷新两处冲突，补齐例 4-1 8 字节对齐分片、4-20、4-22、SDN、ICMP、IPv6、VPN 与 NAT/NAPT。",
   mapItems: [
     {
       id: "m4-1",
@@ -22,7 +22,7 @@ window.NET_REVIEW.chapters[4] = {
       sourceTags: ["dadca60f", "b69388ec", "student", "supplement"],
       desc: "路由器实现网络互连构成虚拟 IP 网；分类 IP（A/B/C/D/E，传统不用全0/全1子网）与特殊 IP 地址表；CIDR 斜线记法（可用全0/全1子网）、构造超网、路由聚合（4-22）、三个特殊 CIDR 块（/32 主机路由、/31 点对点链路、/0 默认路由）；IP 地址 4 大特点。",
       pastRef: "同学资料 upload.docx 在第四章标题与第 2 条标注“（重点）”；补传原题图 f22afa8e9d1f88e33a0e4c5e59ec139c.jpg 在 4-19 旁画有红星。",
-      source: "Drive补传（计网复习提纲-老师版-12-16.docx，Ch4 权威重点 & 实例4；计网雨课堂练习题清单-12-15.docx，4-22/4-25；计算机网络-第8版-谢希仁.pdf，P119-128）；本次补传课件（第4章PDF课件，4.2.1~4.2.2 节）"
+      source: "Drive补传（计网复习提纲-老师版-12-16.docx，Ch4 权威重点 & 实例4；计网雨课堂练习题清单-12-15.docx，4-22/4-25；计算机网络-第8版-谢希仁.pdf，P119-128）；本次补传课件（第4章PDF课件，4.2.1~4.2.2 节）；ChatGPT历史第1次测验（第13、14题要点）"
     },
     {
       id: "m4-3",
@@ -31,7 +31,7 @@ window.NET_REVIEW.chapters[4] = {
       sourceTags: ["dadca60f", "b69388ec", "student", "supplement"],
       desc: "通信路径中 IP 数据报首部源/目的 IP 始终不变，MAC 帧首部源/目的 MAC 每经一段局域网都要重写；ARP 将 IP 解析为 MAC（高速缓存、局域网内广播请求、单播响应，路由器不转发 ARP 请求；4 种典型使用情况）。",
       pastRef: "",
-      source: "Drive补传（计网复习提纲-老师版-12-16.docx，Ch4 权威重点）；本次补传课件（第4章PDF课件：______8___-_4_-___-new_2_gvzr.pdf，4.2.3~4.2.4 节）"
+      source: "Drive补传（计网复习提纲-老师版-12-16.docx，Ch4 权威重点）；本次补传课件（第4章PDF课件：______8___-_4_-___-new_2_gvzr.pdf，4.2.3~4.2.4 节）；ChatGPT历史第1次测验（第15题要点）"
     },
     {
       id: "m4-4",
@@ -40,7 +40,7 @@ window.NET_REVIEW.chapters[4] = {
       sourceTags: ["student", "supplement"],
       desc: "固定首部 20 B + 可变选项最多 40 B（首部最大 60 B，单位 4 B）；总长度 16 位最大 65535 B；标识、标志（DF=0 才允许分片，MF=1 后续有片）、片偏移以【8 字节】为单位；TTL；协议字段（ICMP=1/TCP=6/UDP=17/OSPF=89）；首部检验和（反码求和，只检首部、每跳重算）。",
       pastRef: "",
-      source: "本次补传课件（第4章PDF课件：______8___-_4_-___-new_2_gvzr.pdf，4.2.5 节例 4-1）；Drive补传（计网雨课堂练习题清单-12-15.docx，4-20）；______________0_3yt1.pdf（同学资料，P5）"
+      source: "本次补传课件（第4章PDF课件：______8___-_4_-___-new_2_gvzr.pdf，4.2.5 节例 4-1）；Drive补传（计网雨课堂练习题清单-12-15.docx，4-20）；______________0_3yt1.pdf（同学资料，P5）；ChatGPT历史第1次测验（第18题要点）"
     },
     {
       id: "m4-5",
@@ -58,7 +58,7 @@ window.NET_REVIEW.chapters[4] = {
       sourceTags: ["supplement"],
       desc: "ICMP 属于 IP 层（非高层协议）；分差错报告报文（终点不可达 3、时间超过 11、参数问题 12、改变路由 5，记住 4 种不发送差错报告的情况）与询问报文（回送请求/回答 8/0、时间戳 13/14）；PING 直接由应用层调用网络层 ICMP（不经 TCP/UDP）；Traceroute 利用 TTL+ICMP。",
       pastRef: "",
-      source: "本次补传课件（第4章PDF课件：______8___-_4_-___-new_2_gvzr.pdf，4.4 节）"
+      source: "本次补传课件（第4章PDF课件：______8___-_4_-___-new_2_gvzr.pdf，4.4 节）；ChatGPT历史第1次测验（第16题要点）"
     },
     {
       id: "m4-7",
@@ -76,7 +76,7 @@ window.NET_REVIEW.chapters[4] = {
       sourceTags: ["dadca60f", "b69388ec", "student", "supplement"],
       desc: "自治系统 AS 内用 IGP（RIP、OSPF），AS 间用 EGP（BGP-4）。RIP 基于 Bellman-Ford 距离向量，直连网络距离 = 1（最大 15，16 不可达），仅与相邻路由器每 30 秒交换完整路由表（3 分钟未收置 16）；RIP2 基于 UDP 520；主要缺点：坏消息传播得慢（慢收敛）。",
       pastRef: "",
-      source: "Drive补传（计网复习提纲-老师版-12-16.docx，Ch4 权威重点 & 实例5；计网雨课堂练习题清单-12-15.docx，4-37）；本次补传课件（第4章PDF课件，4.6.1~4.6.2 节）"
+      source: "Drive补传（计网复习提纲-老师版-12-16.docx，Ch4 权威重点 & 实例5；计网雨课堂练习题清单-12-15.docx，4-37）；本次补传课件（第4章PDF课件，4.6.1~4.6.2 节）；ChatGPT历史第1次测验（第17题要点）"
     },
     {
       id: "m4-9",
@@ -85,7 +85,7 @@ window.NET_REVIEW.chapters[4] = {
       sourceTags: ["dadca60f", "b69388ec", "student", "supplement"],
       desc: "OSPF：链路状态（Dijkstra），直接用 IP 数据报传（协议值 89），可靠洪泛法在变化或每 30 分钟刷新，划分区域（主干 0.0.0.0）、5 种分组、收敛快。BGP-4：路径向量，TCP 179（eBGP/iBGP），AS-PATH 防环，4 条选路规则，4 种报文。路由器分控制/数据两部分，3 种交换结构（存储器/总线/纵横）。",
       pastRef: "",
-      source: "Drive补传（计网复习提纲-老师版-12-16.docx，Ch4 权威重点）；本次补传课件（第4章PDF课件，4.6.3~4.6.5 节）"
+      source: "Drive补传（计网复习提纲-老师版-12-16.docx，Ch4 权威重点）；本次补传课件（第4章PDF课件，4.6.3~4.6.5 节）；ChatGPT历史第1次测验（第17题要点）"
     },
     {
       id: "m4-10",
@@ -117,7 +117,7 @@ window.NET_REVIEW.chapters[4] = {
       pastRef: "同学资料 upload.docx 标“（重点）”；upload-b69388ec.docx 标“122-130 注意划分子网和地址块划分方法！地址聚合方法”。",
       correction: "",
       helper: "仅写 128.14.32.0 不带 /n 无法确定其网络前缀长度；前缀越短，地址块包含的 IP 地址数越多。",
-      source: "Drive补传（计网复习提纲-老师版-12-16.docx，Ch4 权威重点；计算机网络-第8版-谢希仁.pdf，P122-128）；本次补传课件（第4章PDF课件，4.2.2 节）"
+      source: "Drive补传（计网复习提纲-老师版-12-16.docx，Ch4 权威重点；计算机网络-第8版-谢希仁.pdf，P122-128）；本次补传课件（第4章PDF课件，4.2.2 节）；ChatGPT历史第1次测验（第13题要点：IP分类掩码；第14题要点：CIDR聚合）"
     },
     {
       id: "ch4-c3",
@@ -127,7 +127,7 @@ window.NET_REVIEW.chapters[4] = {
       pastRef: "",
       correction: "",
       helper: "与 IPv4 配套的 3 个协议：ARP（下层支撑）、ICMP 与 IGMP（位于 IP 之上使用 IP 传送）。",
-      source: "Drive补传（计网复习提纲-老师版-12-16.docx，Ch4 权威重点）；本次补传课件（第4章PDF课件，4.2.3~4.2.4 节）"
+      source: "Drive补传（计网复习提纲-老师版-12-16.docx，Ch4 权威重点）；本次补传课件（第4章PDF课件，4.2.3~4.2.4 节）；ChatGPT历史第1次测验（第15题要点：ARP）"
     },
     {
       id: "ch4-c4",
@@ -137,7 +137,7 @@ window.NET_REVIEW.chapters[4] = {
       pastRef: "",
       correction: "",
       helper: "片偏移速算：某分片数据首字节在原数据部分的偏移量 ÷ 8（如 1480 ÷ 8 = 185，2960 ÷ 8 = 370）。",
-      source: "本次补传课件（第4章PDF课件：______8___-_4_-___-new_2_gvzr.pdf，4.2.5 节例 4-1）"
+      source: "本次补传课件（第4章PDF课件：______8___-_4_-___-new_2_gvzr.pdf，4.2.5 节例 4-1）；ChatGPT历史第1次测验（第18题要点：IPv4首部分片）"
     },
     {
       id: "ch4-c5",
@@ -157,7 +157,7 @@ window.NET_REVIEW.chapters[4] = {
       pastRef: "",
       correction: "",
       helper: "",
-      source: "本次补传课件（第4章PDF课件：______8___-_4_-___-new_2_gvzr.pdf，4.4 节）"
+      source: "本次补传课件（第4章PDF课件：______8___-_4_-___-new_2_gvzr.pdf，4.4 节）；ChatGPT历史第1次测验（第16题要点：ICMP）"
     },
     {
       id: "ch4-c7",
@@ -167,7 +167,7 @@ window.NET_REVIEW.chapters[4] = {
       pastRef: "",
       correction: "冲突修正（以第 4 章 PDF 课件 4.6.2 为准）：同学资料 upload.docx 误写“直连网络的路由（跳数为 0）”；第 4 章官方课件明确规定 RIP 中路由器到直接连接的网络距离 = 1，非直连 = 经过路由器数 + 1，最大 15、16 不可达。",
       helper: "",
-      source: "Drive补传（计网复习提纲-老师版-12-16.docx，Ch4 权威重点）；本次补传课件（第4章PDF课件，4.6.1~4.6.2 节）"
+      source: "Drive补传（计网复习提纲-老师版-12-16.docx，Ch4 权威重点）；本次补传课件（第4章PDF课件，4.6.1~4.6.2 节）；ChatGPT历史第1次测验（第17题要点：RIP/OSPF）"
     },
     {
       id: "ch4-c8",
@@ -177,7 +177,7 @@ window.NET_REVIEW.chapters[4] = {
       pastRef: "",
       correction: "冲突修正（以第 4 章 PDF 课件 4.6.3 为准）：同学资料 upload.docx 称 OSPF“仅链路变化时组播 LSA”；官方课件明确 OSPF 直接用 IP 数据报（协议值 89）通过可靠洪泛法发送，且除链路变化外每 30 分钟也会刷新一次数据库。",
       helper: "",
-      source: "Drive补传（计网复习提纲-老师版-12-16.docx，Ch4 权威重点）；本次补传课件（第4章PDF课件，4.6.3~4.6.5 节）"
+      source: "Drive补传（计网复习提纲-老师版-12-16.docx，Ch4 权威重点）；本次补传课件（第4章PDF课件，4.6.3~4.6.5 节）；ChatGPT历史第1次测验（第17题要点：RIP/OSPF）"
     },
     {
       id: "ch4-c9",
@@ -585,6 +585,90 @@ window.NET_REVIEW.chapters[4] = {
       explanation: "RFC 1918 三块专用地址是 10.0.0.0/8、172.16.0.0/12 和 192.168.0.0/16；127.0.0.0/8 是本地软件环回测试地址。",
       source: "本次补传课件（第4章PDF课件：______8___-_4_-___-new_2_gvzr.pdf，4.2.2 & 4.8.1 节）",
       jump: { chapter: 4, tab: "cards", cardIndex: 8 }
+    },
+    {
+      id: "ch4-q6",
+      question: "6. 【第 1 次测验要点自拟 · 第 13 题】关于传统分类 IP 地址与默认子网掩码，下列说法正确的是？",
+      options: [
+        "A 类网络号占 8 位（默认掩码 255.0.0.0）、B 类占 16 位（255.255.0.0）、C 类占 24 位（255.255.255.0）",
+        "B 类地址最高位固定为 0，点分十进制第一段范围为 128~191",
+        "分类 IP 划分子网时允许使用全 0 和全 1 子网，而 CIDR 禁止使用",
+        "D 类地址默认子网掩码为 255.255.255.255，用于单播通信"
+      ],
+      answer: 0,
+      explanation: "A/B/C 类网络号分别占 1/2/3 字节，对应默认掩码 /8、/16、/24；B 类前两位固定为 10；传统分类划分子网不用全 0/全 1 子网而 CIDR 可用；D 类为多播地址。",
+      source: "ChatGPT历史第1次测验（仅要点，原题干/选项不可查看，本题为按要点自拟的复习题）",
+      jump: { chapter: 4, tab: "cards", cardIndex: 1 }
+    },
+    {
+      id: "ch4-q7",
+      question: "7. 【第 1 次测验要点自拟 · 第 14 题】将四个连续地址块 206.0.68.0/24、206.0.69.0/24、206.0.70.0/24、206.0.71.0/24 进行最大可能路由聚合，得到的超网地址块是？",
+      options: [
+        "206.0.68.0/21",
+        "206.0.68.0/22",
+        "206.0.68.0/23",
+        "206.0.64.0/22"
+      ],
+      answer: 1,
+      explanation: "68~71 的二进制依次为 01000100~01000111，前 16 + 6 = 22 位完全相同且低 2 位遍历 00~11，故最大聚合结果为 206.0.68.0/22。",
+      source: "ChatGPT历史第1次测验（仅要点，原题干/选项不可查看，本题为按要点自拟的复习题）",
+      jump: { chapter: 4, tab: "cards", cardIndex: 1 }
+    },
+    {
+      id: "ch4-q8",
+      question: "8. 【第 1 次测验要点自拟 · 第 15 题】关于地址解析协议 ARP 的工作过程，下列说法错误的是？",
+      options: [
+        "主机发送数据报前先查询本地 ARP 高速缓存，未命中才触发 ARP 解析",
+        "ARP 请求分组在本局域网内以广播方式发送，目标节点以单播方式回复 ARP 响应分组",
+        "当目的主机与源主机不在同一局域网时，源主机通过 ARP 解析本网默认路由器的 MAC 地址",
+        "路由器收到局域网内的 ARP 广播请求分组后，会将其跨网转发到其他局域网以查找远程主机 MAC"
+      ],
+      answer: 3,
+      explanation: "ARP 只在本局域网内解析 IP 到 MAC 的映射，路由器隔离广播域、绝不跨网转发 ARP 广播请求。",
+      source: "ChatGPT历史第1次测验（仅要点，原题干/选项不可查看，本题为按要点自拟的复习题）",
+      jump: { chapter: 4, tab: "cards", cardIndex: 2 }
+    },
+    {
+      id: "ch4-q9",
+      question: "9. 【第 1 次测验要点自拟 · 第 16 题】关于网际控制报文协议 ICMP 及其应用（PING 和 Traceroute），下列说法正确的是？",
+      options: [
+        "ICMP 是应用层协议，报文封装在 UDP 用户数据报中传送",
+        "对收到的 ICMP 差错报告报文若再发生差错，应继续发回新的 ICMP 差错报告报文",
+        "PING 使用 ICMP 回送请求与回送回答报文，是应用层直接使用网络层 ICMP（不经 TCP/UDP）的例子",
+        "分片数据报的每一个后续分片发生差错时，路由器都必须分别发送 ICMP 差错报告报文"
+      ],
+      answer: 2,
+      explanation: "ICMP 是 IP 层协议（协议值 1）；PING 由应用层直接调用 ICMP；对 ICMP 差错报告报文以及第一个分片后的所有后续分片，均不应再发送 ICMP 差错报告报文。",
+      source: "ChatGPT历史第1次测验（仅要点，原题干/选项不可查看，本题为按要点自拟的复习题）",
+      jump: { chapter: 4, tab: "cards", cardIndex: 5 }
+    },
+    {
+      id: "ch4-q10",
+      question: "10. 【第 1 次测验要点自拟 · 第 17 题】关于内部网关协议 RIP 与 OSPF 的主要对比，下列说法正确的是？",
+      options: [
+        "RIP 采用链路状态算法，OSPF 采用距离向量算法",
+        "RIP 仅与相邻路由器周期交换完整路由表（存在“坏消息传播得慢”缺点）；OSPF 向本 AS 所有路由器可靠洪泛相邻链路状态，收敛快",
+        "RIP 支持划分主干区域 0.0.0.0，OSPF 最大路径跳数限制为 15 跳",
+        "RIP 直接封装在 IP 数据报中（协议号 89），OSPF 使用 UDP 端口 520 传送"
+      ],
+      answer: 1,
+      explanation: "RIP 基于距离向量（最大 15 跳、UDP 520、慢收敛）；OSPF 基于链路状态（Dijkstra、IP 协议号 89、可靠洪泛、划分区域、收敛快）。",
+      source: "ChatGPT历史第1次测验（仅要点，原题干/选项不可查看，本题为按要点自拟的复习题）",
+      jump: { chapter: 4, tab: "cards", cardIndex: 6 }
+    },
+    {
+      id: "ch4-q11",
+      question: "11. 【第 1 次测验要点自拟 · 第 18 题】一个总长 3820 字节的 IPv4 数据报（固定首部 20 字节，数据 3800 字节）经 MTU = 1420 字节的网络分片为 3 片（各片数据长 1400、1400、1000 字节），则第 2 片的片偏移字段与 MF 标志分别是？",
+      options: [
+        "片偏移 = 1400，MF = 1",
+        "片偏移 = 175，MF = 1",
+        "片偏移 = 175，MF = 0",
+        "片偏移 = 350，MF = 1"
+      ],
+      answer: 1,
+      explanation: "IPv4 片偏移以 8 字节为单位，第 2 片起始字节偏移为 1400 B，故片偏移 = 1400 / 8 = 175；其后仍有第 3 片，故 MF = 1。",
+      source: "ChatGPT历史第1次测验（仅要点，原题干/选项不可查看，本题为按要点自拟的复习题）",
+      jump: { chapter: 4, tab: "cards", cardIndex: 3 }
     }
   ]
 };

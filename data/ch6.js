@@ -4,7 +4,7 @@ window.NET_REVIEW.chapters = window.NET_REVIEW.chapters || {};
 window.NET_REVIEW.chapters[6] = {
   id: 6,
   title: "第六章 应用层",
-  desc: "已融合第 6 章完整课件（159 页）与 Drive 补传老师版提纲权威归属（确认实例 9 为老师权威例题，upload-b69388ec.docx 与 upload.docx 为同学资料）；注：第 8 版教材 PDF 截断于第 140 页未涵盖第 6 章，本章节核心定义均严格以第 6 章官方课件与老师版提纲为准。",
+  desc: "已融合第 6 章完整课件（159 页）、Drive 补传老师版提纲权威归属（确认实例 9 为老师权威例题，upload-b69388ec.docx 与 upload.docx 为同学资料）及 ChatGPT 历史第 1 次测验第 23~25 题要点。已确认雨课堂无第 6 章作业，本章以官方课件与老师版提纲为准（第 8 版教材 PDF 截断于第 140 页未涵盖第 6 章）。",
   mapItems: [
     {
       id: "m6-1",
@@ -22,7 +22,7 @@ window.NET_REVIEW.chapters[6] = {
       sourceTags: ["dadca60f", "b69388ec", "supplement"],
       desc: "层次树状域名与区(zone)；4 种域名服务器（根、顶级 TLD、权限、本地）；13 组根服务器与任播；主机→本地递归查询，本地→根/TLD/权限迭代查询；高速缓存与 TTL。",
       pastRef: "",
-      source: "Drive补传（计网复习提纲-老师版-12-16.docx，Ch6 权威重点“域名服务器分为哪四种”）；此前补传课件（第6章课件，6.1 节教学重难点）"
+      source: "Drive补传（计网复习提纲-老师版-12-16.docx，Ch6 权威重点“域名服务器分为哪四种”）；此前补传课件（第6章课件，6.1 节教学重难点）；ChatGPT历史第1次测验（第23题要点）"
     },
     {
       id: "m6-3",
@@ -40,7 +40,7 @@ window.NET_REVIEW.chapters[6] = {
       sourceTags: ["dadca60f", "b69388ec", "student", "supplement"],
       desc: "HTTP 面向事务、基于 TCP、无连接、无状态（用 Cookie 跟踪）；HTTP/1.0 非持续连接（2RTT+传输时间）vs HTTP/1.1 持续连接（非流水/流水线）；请求/响应报文结构与 1xx~5xx 状态码。",
       pastRef: "",
-      source: "此前补传课件（第6章课件：8___-_6_-___-new.pptx，6.4 节）；Drive补传（计网复习提纲-老师版-12-16.docx，Ch6）；upload-b69388ec.docx & upload.docx（同学资料，Ch6）"
+      source: "此前补传课件（第6章课件：8___-_6_-___-new.pptx，6.4 节）；Drive补传（计网复习提纲-老师版-12-16.docx，Ch6）；upload-b69388ec.docx & upload.docx（同学资料，Ch6）；ChatGPT历史第1次测验（第24题要点）"
     },
     {
       id: "m6-5",
@@ -58,7 +58,7 @@ window.NET_REVIEW.chapters[6] = {
       sourceTags: ["supplement"],
       desc: "SMTP（TCP 25，“推”发邮件，三阶段）；POP3（“拉”，读后默认删）vs IMAP（联机双向同步、可仅下首部）；Web 邮件（浏览器用 HTTP，服务器间用 SMTP）；DHCP（UDP 67/68、9 步交互、租期 T1=0.5T / T2=0.875T、中继代理）。",
       pastRef: "",
-      source: "此前补传课件（第6章课件：8___-_6_-___-new.pptx，6.5 & 6.6 节教学重点）"
+      source: "此前补传课件（第6章课件：8___-_6_-___-new.pptx，6.5 & 6.6 节教学重点）；ChatGPT历史第1次测验（第25题要点）"
     },
     {
       id: "m6-7",
@@ -90,7 +90,7 @@ window.NET_REVIEW.chapters[6] = {
       pastRef: "",
       correction: "",
       helper: "注意课件强调：DNS 服务器管辖单位是“区(zone)”而不是“域(domain)”，一个域可划分为一个或多个区。",
-      source: "Drive补传（计网复习提纲-老师版-12-16.docx，Ch6 权威重点）；此前补传课件（第6章课件，6.1.3 节）"
+      source: "Drive补传（计网复习提纲-老师版-12-16.docx，Ch6 权威重点）；此前补传课件（第6章课件，6.1.3 节）；ChatGPT历史第1次测验（第23题要点：DNS）"
     },
     {
       id: "ch6-c3",
@@ -110,7 +110,7 @@ window.NET_REVIEW.chapters[6] = {
       pastRef: "",
       correction: "",
       helper: "URL 一般形式：<协议>://<主机>:<端口>/<路径>（HTTP 默认端口 80 可省；路径区分大小写，协议和主机不区分）。",
-      source: "此前补传课件（第6章课件，6.4.2 & 6.4.3 节）；Drive补传（计网复习提纲-老师版-12-16.docx，Ch6）；upload.docx（同学资料，Ch6-2）"
+      source: "此前补传课件（第6章课件，6.4.2 & 6.4.3 节）；Drive补传（计网复习提纲-老师版-12-16.docx，Ch6）；upload.docx（同学资料，Ch6-2）；ChatGPT历史第1次测验（第24题要点：HTTP）"
     },
     {
       id: "ch6-c5",
@@ -130,7 +130,7 @@ window.NET_REVIEW.chapters[6] = {
       pastRef: "",
       correction: "",
       helper: "高频考点：发件服务器与收件服务器之间永远走 SMTP，不用 POP3/IMAP。",
-      source: "此前补传课件（第6章课件，6.5 节）"
+      source: "此前补传课件（第6章课件，6.5 节）；ChatGPT历史第1次测验（第25题要点：SMTP/POP3/IMAP）"
     },
     {
       id: "ch6-c7",
@@ -217,7 +217,7 @@ window.NET_REVIEW.chapters[6] = {
 
   calcExercise: {
     title: "第六章课件定量计算 4 步实训：HTTP 连接 RTT 开销与 DHCP 租期计时器",
-    prompt: "严格依据第 6 章官方课件（6.4.3 节 HTTP/1.0 与 HTTP/1.1 连接时延原例、6.6 节 DHCP 租用期 T1/T2 计时器规则）设计（注：雨课堂清单不含第 6 章大题）。",
+    prompt: "严格依据第 6 章官方课件（6.4.3 节 HTTP/1.0 与 HTTP/1.1 连接时延原例、6.6 节 DHCP 租用期 T1/T2 计时器规则）设计（已确认雨课堂无第 6 章作业）。",
     source: "此前补传课件（第6章课件：8___-_6_-___-new.pptx，6.4.3 节 & 6.6 节）",
     steps: [
       {
@@ -268,7 +268,7 @@ window.NET_REVIEW.chapters[6] = {
       id: "ch6-hw-1",
       title: "老师版实例 9（权威简答例题）：访问网站全过程各层协议及作用",
       question: "一名学生 A 希望访问网站 www.baidu.com，在其浏览器中输入 http://www.baidu.com 并按回车，直到 baidu 的网站首页显示在其浏览器中。请问：在此过程中，按照 TCP/IP 参考模型，从应用层到网络层都用到了哪些协议，每个协议所起的作用是什么？（注：同学版 upload-b69388ec.docx 前半句写 www.tust.edu.cn 后半句仍为 baidu，以老师版为准。）",
-      textbookAnswerStatus: "老师版提纲已附标准简答要点（计网复习提纲-老师版-12-16.docx 实例 9）；教材第 6 章附录 A 答案原文：待补。",
+      textbookAnswerStatus: "已确认雨课堂无第 6 章作业，本章以官方课件与老师版提纲为准；老师版提纲已附标准简答要点（计网复习提纲-老师版-12-16.docx 实例 9），教材第 6 章附录 A 答案原文：待补。",
       originalMaterialAnswer: "老师版提纲标准简答采分版：\n(1) 应用层用到的协议：HTTP——WWW 访问协议；DNS——域名解析。\n(2) 传输层用到的协议：TCP——在客户和服务器之间建立连接，提供可靠的数据传输；UDP——为应用层提供无连接的传输服务，实现数据包的快速传输。\n(3) 网络层用到的协议：IP——进行路由选择；ICMP——提供网络传输中的差错检测；ARP——将目的 IP 地址映射成物理 MAC 地址。",
       derivedSteps: [
         "【应用层（2 个协议）】\n• DNS：将域名 www.baidu.com 解析为目标 Web 服务器的 IP 地址。\n• HTTP：WWW 万维网访问协议，浏览器发 HTTP GET 请求获取网页，服务器用 HTTP 响应返回 HTML/CSS/图片等资源。",
@@ -283,7 +283,7 @@ window.NET_REVIEW.chapters[6] = {
       id: "ch6-hw-2",
       title: "第六章课件综合应用：DNS 4 类服务器解析链路与代理服务器加速原理",
       question: "结合第 6 章官方课件（6.1 & 6.4.3 节），完整梳理：(1) 主机 m.xyz.com 查询 y.abc.com 的 IP 时，本地域名服务器如何借助根/顶级/权限域名服务器完成迭代解析？(2) 校园网部署 HTTP 代理服务器后，命中与未命中分别如何工作？",
-      textbookAnswerStatus: "依据第 6 章官方课件 6.1.3 与 6.4.3 节图解整理（第 6 章教材课后习题附录 A 答案原文：待补）。",
+      textbookAnswerStatus: "已确认雨课堂无第 6 章作业，依据第 6 章官方课件 6.1.3 与 6.4.3 节图解整理（第 6 章教材课后习题附录 A 答案原文：待补）。",
       originalMaterialAnswer: "8___-_6_-___-new.pptx 课件明确给出 DNS 8 步迭代查询图与代理服务器 5 步工作流程图。",
       derivedSteps: [
         "【(1) DNS 解析 8 步完整链路（递归 + 迭代）】\n• 第 1 步：主机 m.xyz.com 向本地域名服务器 dns.xyz.com 发递归查询请求。\n• 第 2~3 步：本地域名服务器向【根域名服务器】发迭代查询；根服务器返回 .com 【顶级域名服务器】的 IP。\n• 第 4~5 步：本地域名服务器再向 dns.com 顶级域名服务器发迭代查询；后者返回 dns.abc.com 【权限域名服务器】的 IP。\n• 第 6~7 步：本地域名服务器向 dns.abc.com 权限域名服务器查询，直接获得 y.abc.com 的 IP 地址。\n• 第 8 步：本地域名服务器缓存该记录（设 TTL），并将最终 IP 返回给主机 m.xyz.com。",
@@ -350,6 +350,48 @@ window.NET_REVIEW.chapters[6] = {
       explanation: "应用层为 HTTP、DNS；传输层为 TCP、UDP；网际层（网络层）为 IP（选路）、ICMP（差错检测）、ARP（IP→MAC 映射）。",
       source: "Drive补传（计网复习提纲-老师版-12-16.docx，实例 9 权威重点）；upload.docx（同学资料，Ch6-2）",
       jump: { chapter: 6, tab: "demo" }
+    },
+    {
+      id: "ch6-q6",
+      question: "6. 【第 1 次测验要点自拟 · 第 23 题】关于域名系统 DNS 的解析过程与根域名服务器，下列说法正确的是？",
+      options: [
+        "根域名服务器直接保存互联网上所有主机的域名到 IP 地址映射并返回最终 IP",
+        "主机向本地域名服务器查询一般采用递归查询，本地域名服务器向根/顶级/权限服务器查询通常采用迭代查询",
+        "DNS 服务器的管辖范围严格以物理网络和 IP 子网为单位划分",
+        "DNS 高速缓存中的记录永久有效，不需要设置计时器（TTL）"
+      ],
+      answer: 1,
+      explanation: "根域名服务器不直接把域名转为最终 IP，而是告知下一步应查询哪台顶级域名服务器；DNS 以“区（zone）”为单位管辖，与物理子网无关；高速缓存必须设 TTL 计时器以兼顾开销与准确性。",
+      source: "ChatGPT历史第1次测验（仅要点，原题干/选项不可查看，本题为按要点自拟的复习题）",
+      jump: { chapter: 6, tab: "cards", cardIndex: 1 }
+    },
+    {
+      id: "ch6-q7",
+      question: "7. 【第 1 次测验要点自拟 · 第 24 题】关于超文本传送协议 HTTP 的连接方式与报文特征，下列说法错误的是？",
+      options: [
+        "HTTP 使用面向连接的 TCP 作为运输层协议，但 HTTP 协议本身是无连接、无状态的",
+        "HTTP/1.0 采用非持续连接，每请求一个文档至少需要 2 RTT 加文档传输时间",
+        "HTTP/1.1 默认采用持续连接，同一 TCP 连接可连续传送同一服务器上的多个请求和响应",
+        "HTTP 响应状态码中，2xx 表示重定向，4xx 表示服务器内部差错"
+      ],
+      answer: 3,
+      explanation: "HTTP 状态码 5 大类：1xx 通知信息、2xx 成功、3xx 重定向、4xx 客户差错（如 400、404）、5xx 服务器差错。",
+      source: "ChatGPT历史第1次测验（仅要点，原题干/选项不可查看，本题为按要点自拟的复习题）",
+      jump: { chapter: 6, tab: "cards", cardIndex: 3 }
+    },
+    {
+      id: "ch6-q8",
+      question: "8. 【第 1 次测验要点自拟 · 第 25 题】关于电子邮件协议 SMTP、POP3 与 IMAP，下列说法正确的是？",
+      options: [
+        "SMTP 使用“拉（pull）”方式从收件方邮件服务器读取邮件，默认端口 25",
+        "POP3 允许用户直接在邮件服务器上创建文件夹并实现多终端实时同步",
+        "SMTP 采用“推（push）”方式（TCP 25）负责发件与服务器间传信；POP3 与 IMAP 采用“拉（pull）”方式读信，其中 IMAP 为联机协议支持部分下载与多端同步",
+        "SMTP、POP3 和 IMAP 均基于无连接的 UDP 协议工作"
+      ],
+      answer: 2,
+      explanation: "SMTP（TCP 25，“推”）用于发信和邮件服务器间中转；POP3 与 IMAP（均基于 TCP，“拉”）用于读信，POP3 默认读后删且仅客户端生效，IMAP 联机支持仅下首部与多端同步。",
+      source: "ChatGPT历史第1次测验（仅要点，原题干/选项不可查看，本题为按要点自拟的复习题）",
+      jump: { chapter: 6, tab: "cards", cardIndex: 5 }
     }
   ]
 };
