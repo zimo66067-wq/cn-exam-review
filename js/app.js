@@ -53,6 +53,10 @@
     return (window.NET_REVIEW && window.NET_REVIEW.chapters) || {};
   }
 
+  function chapterLabel(id) {
+    return Number(id) === 7 ? "补充模块" : `第 ${id} 章`;
+  }
+
   function getLoadedChapterIds() {
     return Object.keys(getChaptersMap())
       .map(n => parseInt(n, 10))
@@ -308,7 +312,7 @@
     document.getElementById("view-chapter").classList.add("active");
     setNavActive("ch-" + chId);
 
-    document.getElementById("chBannerTag").textContent = `第 ${ch.id} 章`;
+    document.getElementById("chBannerTag").textContent = chapterLabel(ch.id);
     document.getElementById("chBannerTitle").textContent = ch.title;
     document.getElementById("chBannerDesc").textContent = ch.desc;
 
@@ -418,7 +422,7 @@
     const stMap = { mastered: "已背", vague: "模糊", unknown: "不会", none: "未自评" };
 
     document.getElementById("cardProgressInfo").textContent =
-      `第 ${ch.id} 章卡片 ${cardIdx + 1} / ${ch.cards.length} · 当前状态：${stMap[st]}`;
+      `${chapterLabel(ch.id)}卡片 ${cardIdx + 1} / ${ch.cards.length} · 当前状态：${stMap[st]}`;
 
     const tagMap = {
       focus: ["重点", "b-focus"],
@@ -499,7 +503,7 @@
         id: "m-card-" + c.id,
         chapter: currentChapterId,
         type: "card",
-        title: `第 ${currentChapterId} 章重点卡片：${c.front}`,
+        title: `${chapterLabel(currentChapterId)}重点卡片：${c.front}`,
         detail: c.back,
         source: c.source,
         jump: { chapter: currentChapterId, tab: "cards", cardIndex: cardIdx }
@@ -746,7 +750,7 @@
         id: "m-calc-" + stepId,
         chapter: currentChapterId,
         type: "calc",
-        title: `第 ${currentChapterId} 章计算（${st.label}）：${st.question}`,
+        title: `${chapterLabel(currentChapterId)}计算（${st.label}）：${st.question}`,
         detail: `参考结果：${st.expected}${st.unit ? " " + st.unit : ""}。${st.explanation}`,
         source: ex.source,
         jump: { chapter: currentChapterId, tab: "calc" }
@@ -830,7 +834,7 @@
     chQuizSubmitted = false;
     chQuizRemainSec = 480;
     updateChQuizTimerUI();
-    document.getElementById("quizHeaderTitle").textContent = `第 ${ch.id} 章限时小测（${list.length} 题 · 建议 8 分钟）`;
+    document.getElementById("quizHeaderTitle").textContent = `${chapterLabel(ch.id)}限时小测（${list.length} 题 · 建议 8 分钟）`;
     document.getElementById("quizSubmitBtn").disabled = false;
     document.getElementById("quizSummaryBox").hidden = true;
 
@@ -913,7 +917,7 @@
           id: "m-quiz-" + q.id,
           chapter: currentChapterId,
           type: "quiz",
-          title: `第 ${currentChapterId} 章小测：${q.question}`,
+          title: `${chapterLabel(currentChapterId)}小测：${q.question}`,
           detail: `正确答案：${q.options[q.answer]}。${q.explanation}`,
           source: q.source,
           jump: j
@@ -923,7 +927,7 @@
 
     state.quizHistory.unshift({
       date: todayStr(),
-      label: `第 ${currentChapterId} 章小测`,
+      label: `${chapterLabel(currentChapterId)}小测`,
       chapter: currentChapterId,
       score,
       total: list.length
@@ -932,7 +936,7 @@
 
     const box = document.getElementById("quizSummaryBox");
     box.hidden = false;
-    box.textContent = `第 ${currentChapterId} 章小测得分：${score} / ${list.length} 分（错题已自动收进错题本，成绩已保存）。`;
+    box.textContent = `${chapterLabel(currentChapterId)}小测得分：${score} / ${list.length} 分（错题已自动收进错题本，成绩已保存）。`;
   }
 
   function shuffleArray(arr) {
@@ -976,7 +980,7 @@
         (q, idx) => `
           <div class="quiz-item">
             <div class="quiz-q">
-              <span class="badge b-src">第 ${q.chapter} 章</span>
+              <span class="badge b-src">${chapterLabel(q.chapter)}</span>
               第 ${idx + 1} 题：${escapeHtml(q.question.replace(/^\d+\.\s*/, ""))}
             </div>
             ${q.options
@@ -1025,7 +1029,7 @@
     document.getElementById("mockSubmitBtn").disabled = true;
 
     const scope = document.getElementById("mockScopeSelect").value;
-    const scopeLabel = scope === "ALL" ? "全站 1~6 章模拟考" : `第 ${scope} 章专项模拟考`;
+    const scopeLabel = scope === "ALL" ? "全站 1~6 章 + 补充模块模拟考" : `${chapterLabel(scope)}专项模拟考`;
     let score = 0;
 
     mockQuestions.forEach((q, idx) => {
@@ -1033,7 +1037,7 @@
       const expEl = document.getElementById("mock-exp-" + idx);
       const j = q.jump || { chapter: q.chapter, tab: "map" };
       const cIdxArg = typeof j.cardIndex === "number" ? j.cardIndex : "null";
-      const jumpBtn = `<button class="btn btn-ghost" style="padding:3px 8px;font-size:12px;margin-left:8px;" onclick="App.jumpTo(${j.chapter}, '${j.tab}', ${cIdxArg})">回链第 ${j.chapter} 章</button>`;
+      const jumpBtn = `<button class="btn btn-ghost" style="padding:3px 8px;font-size:12px;margin-left:8px;" onclick="App.jumpTo(${j.chapter}, '${j.tab}', ${cIdxArg})">回链${chapterLabel(j.chapter)}</button>`;
 
       if (checked && parseInt(checked.value, 10) === q.answer) {
         score++;
@@ -1044,7 +1048,7 @@
           id: "m-quiz-" + q.id,
           chapter: q.chapter,
           type: "quiz",
-          title: `模拟考（第 ${q.chapter} 章）：${q.question.replace(/^\d+\.\s*/, "")}`,
+          title: `模拟考（${chapterLabel(q.chapter)}）：${q.question.replace(/^\d+\.\s*/, "")}`,
           detail: `正确答案：${q.options[q.answer]}。${q.explanation}`,
           source: q.source,
           jump: j
@@ -1134,7 +1138,7 @@
         return `
           <div class="step-item">
             <div>
-              <span class="badge b-src">第 ${m.chapter || 1} 章</span>
+              <span class="badge b-src">${chapterLabel(m.chapter || 1)}</span>
               <span class="badge b-focus">${typeName[m.type] || "错题"}</span>
               <strong>${escapeHtml(m.title)}</strong>
             </div>
@@ -1228,7 +1232,7 @@
     if (!hits.length) {
       box.innerHTML = `
         <div class="card-head">
-          <strong>全站搜索结果：未在 1~6 章材料中匹配到 “${escapeHtml(kw)}”</strong>
+          <strong>全站搜索结果：未在 1~6 章 + 补充模块材料中匹配到 “${escapeHtml(kw)}”</strong>
           <button class="btn btn-ghost" onclick="App.clearSearch()">关闭</button>
         </div>
       `;
@@ -1246,7 +1250,7 @@
           const cIdxArg = typeof h.cardIndex === "number" ? h.cardIndex : "null";
           return `
             <div class="search-hit" onclick="App.jumpTo(${h.chapter}, '${h.tab}', ${cIdxArg})">
-              <span class="badge b-src">第 ${h.chapter} 章</span>
+              <span class="badge b-src">${chapterLabel(h.chapter)}</span>
               <span class="badge b-prin">${h.kind}</span>
               <strong>${escapeHtml(h.title)}</strong>
               <div class="muted-text">${escapeHtml(h.text.slice(0, 120))}${h.text.length > 120 ? "..." : ""}</div>
