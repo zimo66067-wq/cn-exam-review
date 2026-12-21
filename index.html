@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>计算机网络期末复习站（第 1~6 章）</title>
+  <title>计算机网络期末复习站（第 1~6 章 + 补充模块）</title>
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="stylesheet" href="./css/style.css" />
 </head>
@@ -13,7 +13,7 @@
       <img src="./assets/favicon.svg" alt="logo" class="brand-icon" />
       <div>
         <h1>计算机网络期末复习站</h1>
-        <p>第 1~6 章全站 · 来源可溯 · 原理动画与计算分步实训</p>
+        <p>第 1~6 章 + 补充模块 · 来源可溯 · 原理动画与计算分步实训</p>
       </div>
     </div>
 
@@ -37,6 +37,7 @@
     <button class="nav-btn" data-nav="ch-4" onclick="App.openChapter(4)">第4章 网络层</button>
     <button class="nav-btn" data-nav="ch-5" onclick="App.openChapter(5)">第5章 传输层</button>
     <button class="nav-btn" data-nav="ch-6" onclick="App.openChapter(6)">第6章 应用层</button>
+    <button class="nav-btn" data-nav="ch-7" onclick="App.openChapter(7)">补充模块</button>
     <button class="nav-btn" data-nav="mock" onclick="App.goView('mock')">全站模拟考</button>
     <button class="nav-btn" data-nav="mistakes" onclick="App.goView('mistakes')">错题本</button>
   </nav>
@@ -81,7 +82,7 @@
 
       <div class="card">
         <div class="card-head">
-          <h2>章节入口（第 1~6 章已全部上线）</h2>
+          <h2>章节入口（第 1~6 章 + 补充模块已全部上线）</h2>
           <span class="muted-text">统一单位口径：存储 2²⁰ · 速率 10⁶ · 结果保留两位小数</span>
         </div>
         <div id="chapterCardsGrid" class="chapter-grid"></div>
@@ -238,7 +239,7 @@
       <div class="card">
         <div class="card-head">
           <div>
-            <h2>全站综合模拟考（1~6 章可追溯题库）</h2>
+            <h2>全站综合模拟考（1~6 章 + 补充模块可追溯题库）</h2>
             <p class="muted-text">每题均标明原始附件出处，绝不编造老师重点；交卷后自动收录错题并支持回链。</p>
           </div>
           <span id="mockTimerDisplay" class="countdown-tag">未开考</span>
@@ -247,13 +248,14 @@
         <div class="filter-bar" style="padding:0;margin-bottom:14px;">
           <label for="mockScopeSelect">抽题范围：</label>
           <select id="mockScopeSelect" class="sel-input">
-            <option value="ALL">第 1~6 章全站综合</option>
+            <option value="ALL">第 1~6 章 + 补充模块全站综合</option>
             <option value="1">仅第 1 章（概述）</option>
             <option value="2">仅第 2 章（物理层）</option>
             <option value="3">仅第 3 章（数据链路层）</option>
             <option value="4">仅第 4 章（网络层）</option>
             <option value="5">仅第 5 章（传输层）</option>
             <option value="6">仅第 6 章（应用层）</option>
+            <option value="7">仅补充模块（老师补充）</option>
           </select>
 
           <label for="mockCountSelect">题量：</label>
@@ -288,7 +290,7 @@
     <section id="view-mistakes" class="view">
       <div class="card">
         <div class="card-head">
-          <h2>全站错题本（覆盖第 1~6 章）</h2>
+          <h2>全站错题本（覆盖第 1~6 章 + 补充模块）</h2>
           <div class="btn-row-inline">
             <select id="mistakeChapterFilter" class="sel-input" onchange="App.renderMistakes()">
               <option value="ALL">全部章节</option>
@@ -298,6 +300,7 @@
               <option value="4">第 4 章 网络层</option>
               <option value="5">第 5 章 传输层</option>
               <option value="6">第 6 章 应用层</option>
+              <option value="7">补充模块</option>
             </select>
             <select id="mistakeTypeFilter" class="sel-input" onchange="App.renderMistakes()">
               <option value="ALL">全部类型</option>
@@ -313,7 +316,7 @@
   </main>
 
   <footer class="footer">
-    计算机网络期末复习站（第 1~6 章） · 仅含网站代码与整理数据，无原始课件/截图 · 进度本地自动保存
+    计算机网络期末复习站（第 1~6 章 + 补充模块） · 仅含网站代码与整理数据，无原始课件/截图 · 进度本地自动保存
   </footer>
 
   <!-- 按固定顺序加载全站数据与交互引擎（纯相对路径，兼容 GitHub Pages 与本地直接打开） -->
@@ -324,6 +327,7 @@
   <script src="./data/ch4.js"></script>
   <script src="./data/ch5.js"></script>
   <script src="./data/ch6.js"></script>
+  <script src="./data/supplement.js"></script>
   <script src="./js/app.js"></script>
 </body>
 </html>
