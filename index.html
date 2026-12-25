@@ -40,6 +40,7 @@
     <button class="nav-btn" data-nav="ch-7" onclick="App.openChapter(7)">补充模块</button>
     <button class="nav-btn" data-nav="mock" onclick="App.goView('mock')">全站模拟考</button>
     <button class="nav-btn" data-nav="mistakes" onclick="App.goView('mistakes')">错题本</button>
+    <button class="nav-btn nav-btn-sprint" data-nav="sprint" onclick="App.goView('sprint')">🔥 最后冲刺 (139题)</button>
   </nav>
 
   <main class="container">
@@ -48,6 +49,14 @@
 
     <!-- 视图 1：首页总览 -->
     <section id="view-dashboard" class="view active">
+      <div class="card sprint-banner-card">
+        <div>
+          <span class="badge b-sprint">考前冲刺独立模块</span>
+          <h2>🔥 最后冲刺：雨课堂 139 题全真选择题库</h2>
+          <p class="muted-text">与第 1~6 章知识复习及补充模块完全独立 · 支持按章筛选 / 随机刷 / 只刷错题 / 计时模式 / 存疑双口径</p>
+        </div>
+        <button class="btn btn-sprint" onclick="App.goView('sprint')">进入最后冲刺 →</button>
+      </div>
       <div class="grid-2">
         <div class="card">
           <div class="card-head">
@@ -313,6 +322,75 @@
         <div id="mistakeListContainer"></div>
       </div>
     </section>
+
+    <!-- 视图 5：最后冲刺模块（独立于第 1~6 章及补充模块） -->
+    <section id="view-sprint" class="view">
+      <div class="card sprint-header-card">
+        <div class="card-head">
+          <div>
+            <span class="badge b-sprint">考前最后冲刺 · 独立题库</span>
+            <h2>雨课堂「计算机网络」选择题库 139 题</h2>
+          </div>
+          <div class="sprint-stats-bar">
+            <span class="pill">总题数 <strong id="sprintStatTotal">139 题</strong></span>
+            <span class="pill">已作答 <strong id="sprintStatDone">0 / 139</strong></span>
+            <span class="pill">正确率 <strong id="sprintStatAcc">0%</strong></span>
+            <span class="pill pill-warn">冲刺错题 <strong id="sprintStatMistakes">0 题</strong></span>
+          </div>
+        </div>
+
+        <div class="sprint-controls">
+          <div class="sprint-ctrl-group">
+            <label for="sprintChapterSel">章节筛选：</label>
+            <select id="sprintChapterSel" class="sel-input" onchange="FinalSprint.setChapter(this.value)">
+              <option value="ALL">全部章节（139 题）</option>
+              <option value="1">第 1 章 概述（18 题）</option>
+              <option value="2">第 2 章 物理层（14 题）</option>
+              <option value="3">第 3 章 数据链路层（32 题）</option>
+              <option value="4">第 4 章 网络层（37 题）</option>
+              <option value="5">第 5 章 运输层（25 题）</option>
+              <option value="6">第 6 章 应用层（13 题）</option>
+              <option value="DOUBT">仅看存疑题（8 题）</option>
+            </select>
+          </div>
+
+          <div class="sprint-ctrl-group">
+            <label for="sprintModeSel">刷题模式：</label>
+            <select id="sprintModeSel" class="sel-input" onchange="FinalSprint.setMode(this.value)">
+              <option value="order">按章顺序刷</option>
+              <option value="random">随机打乱刷</option>
+              <option value="mistakes">只刷冲刺错题本</option>
+            </select>
+          </div>
+
+          <div class="sprint-ctrl-group">
+            <label class="sprint-timer-toggle">
+              <input type="checkbox" onchange="FinalSprint.toggleTimer(this.checked)" />
+              计时模式
+            </label>
+            <span id="sprintTimerBox" class="sprint-timer-box" style="display:none;">
+              ⏱ <strong id="sprintTimerText">00:00</strong>
+              <button class="btn btn-ghost btn-xs" onclick="FinalSprint.resetTimer()">重置</button>
+            </span>
+          </div>
+
+          <div class="sprint-ctrl-group" style="margin-left:auto;">
+            <button class="btn btn-ghost" onclick="FinalSprint.clearMistakes()">清空冲刺错题</button>
+            <button class="btn btn-danger-soft" onclick="FinalSprint.resetStats()">重置刷题记录</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="sprintQuestionBox" class="card sprint-q-card"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>题号快速跳转（显示原题号）</h3>
+          <span class="muted-text">绿色=答对 · 红色=答错 · 橙框=当前题</span>
+        </div>
+        <div id="sprintNavGrid" class="sprint-nav-grid"></div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -328,6 +406,8 @@
   <script src="./data/ch5.js"></script>
   <script src="./data/ch6.js"></script>
   <script src="./data/supplement.js"></script>
+  <script src="./data/final-sprint.js"></script>
   <script src="./js/app.js"></script>
+  <script src="./js/final-sprint.js"></script>
 </body>
 </html>

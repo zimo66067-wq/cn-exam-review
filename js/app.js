@@ -208,6 +208,9 @@
     } else if (viewName === "mistakes") {
       setNavActive("mistakes");
       renderMistakes();
+    } else if (viewName === "sprint") {
+      setNavActive("sprint");
+      if (window.FinalSprint) window.FinalSprint.onEnter();
     }
   }
 
